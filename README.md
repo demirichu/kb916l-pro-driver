@@ -4,7 +4,7 @@
 
 Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS gerçek zamanlı Rust canlı RGB motoru, sistem sesi görselleştirici, Ambilight, donanım FN senkronizasyonu ve kurulum gerektirmeyen Web arayüzünün yanı sıra hem **Windows** hem de **Linux** masaüstü desteği sunar.
 
-![KB916L Pro Driver — Performans, Rapid Trigger ve 8000 Hz Kontrolü](docs/main.jpg)
+![KB916L Pro Driver — Performans, Rapid Trigger ve 8000 Hz Kontrolü](docs/main.png)
 
 > [!WARNING]
 > **Aynı Anda Tek İstemci Kullanın (Race Condition Uyarısı):** Web arayüzünü (`WebHID`) ve masaüstü uygulamasını (`Tauri`) **aynı anda açık tutmayın**. İki istemci aynı anda klavyenin HID arayüzüne paket gönderdiğinde yarış durumu (race condition) oluşur; canlı RGB efektleri takılabilir, paketler çakışabilir veya donanım yanıtları tutarsızlaşabilir. Web sürümünü kullanacaksanız sistem tepsisindeki (tray) masaüstü uygulamasını tamamen kapatın.
@@ -31,7 +31,7 @@ Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS ger�
 
 ### RGB Aydınlatma & 7/24 Canlı Shader Motoru
 
-![KB916L Pro Driver — 40 FPS Canlı RGB Motoru ve Ses Görselleştirici](docs/rgb.jpg)
+![KB916L Pro Driver — 40 FPS Canlı RGB Motoru ve Ses Görselleştirici](docs/rgb.png)
 
 * **Onboard Profiller:** Tuş matrisi (Zone 0) ve 5-LED sol ışık barı (Zone 1) için tüm donanım efektleri, yön, renk ve 5 kademeli parlaklık/hız kontrolü.
 * **Canlı RGB Motoru (40 FPS):**

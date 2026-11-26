@@ -130,6 +130,28 @@ fn open_or_focus_main_window(app: &AppHandle) {
         .build();
 }
 
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    if !url.starts_with("https://") && !url.starts_with("http://") {
+        return Err("Invalid URL scheme".into());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        std::process::Command::new("cmd")
+            .args(["/C", "start", "", &url])
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+    #[cfg(target_os = "linux")]
+    {
+        std::process::Command::new("xdg-open")
+            .arg(&url)
+            .spawn()
+            .map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 fn main() {
     // Tek örnek koruması: ikinci kez açılırsa mevcut örneği öne getirip çık
     if !win32_platform::acquire_single_instance_mutex() {
@@ -222,7 +244,8 @@ fn main() {
             update_app_settings,
             get_config_dir_path,
             open_config_dir,
-            set_pomodoro
+            set_pomodoro,
+			open_external_url
         ])
         .build(tauri::generate_context!())
         .expect("Tauri başlatılamadı");

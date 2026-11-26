@@ -2532,6 +2532,14 @@ class DriverStore {
       }
     }, { passive: true });
   }
+  
+  openExternal(url) {
+    if (this.isTauri) {
+      tauriInvoke('open_external_url', { url }).catch(() => window.open(url, '_blank', 'noopener'));
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
 }
 
 export const driver = new DriverStore();

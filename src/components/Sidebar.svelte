@@ -30,14 +30,28 @@
 
 <aside class="bg-[var(--bg-sidebar)] border-r border-[var(--border-subtle)] flex flex-col py-[18px] px-[14px] sticky top-0 h-screen overflow-y-auto max-[760px]:relative max-[760px]:h-auto max-[760px]:border-r-0 max-[760px]:border-b">
   <!-- Brand Header -->
-  <div class="flex items-center gap-[11px] px-2 pt-1 pb-[18px] border-b border-[var(--border-subtle)] mb-4">
-    <div class="w-[34px] h-[34px] rounded-[8px] bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
-      <Icon name="keyboard" size={18} />
+  <div class="flex items-center justify-between gap-[11px] px-2 pt-1 pb-[18px] border-b border-[var(--border-subtle)] mb-4">
+    <div class="flex items-center gap-[11px] min-w-0">
+      <div class="w-[34px] h-[34px] rounded-[8px] bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent)] flex items-center justify-center shrink-0">
+        <Icon name="keyboard" size={18} />
+      </div>
+      <div class="flex flex-col min-w-0">
+        <span class="text-[14px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">KB916L Pro</span>
+        <span class="text-[11px] font-mono text-[var(--text-muted)]">{driver.isTauri ? 'Desktop Driver' : 'WebHID Driver'}</span>
+      </div>
     </div>
-    <div class="flex flex-col min-w-0">
-      <span class="text-[14px] font-bold tracking-[-0.01em] text-[var(--text-primary)]">KB916L Pro</span>
-      <span class="text-[11px] font-mono text-[var(--text-muted)]">{driver.isTauri ? 'Desktop Driver' : 'WebHID Driver'}</span>
-    </div>
+
+    <a
+      href="https://github.com/demirichu/kb916l-pro-driver"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-tip="GitHub Deposu"
+      class="w-[30px] h-[30px] rounded-[7px] bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] flex items-center justify-center shrink-0 transition-colors"
+    >
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+      </svg>
+    </a>
   </div>
 
   <!-- Device Status Pill Card -->
@@ -264,5 +278,30 @@
       <Icon name="logout" size={15} />
       <span>Bağlantıyı Kes</span>
     </button>
+	<div class="flex items-center justify-between gap-2 pt-2 mt-0.5 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)] px-1">
+      <a
+        href="https://github.com/demirichu/kb916l-pro-driver"
+		onclick={(e) => { e.preventDefault(); driver.openExternal('https://github.com/demirichu/kb916l-pro-driver'); }}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tip="demirichu/kb916l-pro-driver"
+        class="inline-flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] no-underline transition-colors whitespace-nowrap"
+      >
+        <svg class="shrink-0" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      <a
+        href="https://github.com/demirichu/kb916l-pro-driver/releases"
+		onclick={(e) => { e.preventDefault(); driver.openExternal('https://github.com/demirichu/kb916l-pro-driver'); }}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-tip="Windows & Linux Masaüstü Sürümleri"
+        class="font-mono text-[10.5px] text-[var(--accent)] hover:underline no-underline whitespace-nowrap shrink-0"
+      >
+        Releases ↗
+      </a>
+    </div>
   </div>
 </aside>

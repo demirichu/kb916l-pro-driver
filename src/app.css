@@ -427,3 +427,31 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 5px; }
 .kb-key.is-fn-locked { cursor: not-allowed; opacity: 0.56; }
 .kb-key.is-fn-locked:hover .key-cap { stroke: #ef4444; }
 .kb-key.is-perf-selected .key-cap { stroke: var(--cyan); }
+
+.gate-footer {
+  margin-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: #71717a;
+}
+
+.gate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.gate-link:hover {
+  color: #fafafa;
+}
+
+.gate-sep {
+  opacity: 0.4;
+}
+

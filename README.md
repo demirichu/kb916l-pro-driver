@@ -42,7 +42,10 @@ Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS ger�
 * **Çift Yönlü Onboard / FN Senkronizasyonu:** Canlı RGB parlaklık ve hız barları klavyenin 5 donanım kademesiyle (`0..4`) birebir eşlenir (`%0 / %25 / %50 / %75 / %100` ve `0.30x / 0.65x / 1.00x / 1.60x / 2.30x`). Arayüzden değiştirildiğinde onboard Zone 0 profili de güncellenir; klavyeden `FN` tuşlarıyla yapılan değişiklikler anlık olarak canlı efekte ve arayüze yansır.
 
 ### Akıllı Masaüstü Özellikleri & Klavye Arcade
-* **Sıfır WebView RAM Tray Mimarisi:** Pencere kapatıldığında WebView bellekten tamamen silinir; arka planda yalnızca Rust HID/RGB motoru ve sistem tepsisi çalışır.
+* **Sıfır WebView RAM Tray Mimarisi:** Pencere kapatıldığında WebView bellekten tamamen silinir; arka planda yalnızca Rust HID/RGB motoru ve sistem tepsisi çalışır (~4.8 MB RAM, %0 CPU).
+
+![KB916L Pro Driver — Sistem Tepsisi (Tray) Kaynak Tüketimi (4.8 MB RAM)](docs/tray-ram.png)
+
 * **Akıllı HUD'lar:** F1–F12 satırında 2 saniyelik **Volume HUD**, **Boşta Ekran Koruyucu (Idle Screensaver)**, **Pomodoro Zamanlayıcı** ve aktif pencereye göre **Otomatik Profil Değiştirici (Auto-Profile)**.
 * **Klavye Arcade (Misc):** Klavye LED'leri üzerinde oynanabilen 6 oyun: **Yılan (Snake)**, **Refleks/Aim**, **Simon Says**, **Pong**, **Ritim** ve **Lights Out**.
 

@@ -33,6 +33,8 @@ Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS ger�
 
 ### RGB Aydınlatma & 7/24 Canlı Shader Motoru
 
+https://github.com/user-attachments/assets/928f467e-9c12-4b71-a8a9-dcbca3092a83
+
 ![KB916L Pro Driver — 40 FPS Canlı RGB Motoru ve Ses Görselleştirici](docs/rgb.png)
 
 * **Onboard Profiller:** Tuş matrisi (Zone 0) ve 5-LED sol ışık barı (Zone 1) için tüm donanım efektleri, yön, renk ve 5 kademeli parlaklık/hız kontrolü.

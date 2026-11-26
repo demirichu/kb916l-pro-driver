@@ -87,17 +87,17 @@ sudo apt install -y   libwebkit2gtk-4.1-dev build-essential curl wget file   lib
 ```
 
 ### 2. USB HID Erişimi (`udev` Kuralı)
-Root yetkisi olmadan `hidraw` erişimi sağlamak için `/etc/udev/rules.d/99-kb916l-pro.rules` dosyasını oluşturun:
+Root yetkisi olmadan hem WebHID hem de masaüstü uygulamasının `hidraw` erişimi sağlayabilmesi için repo içerisindeki kural dosyasını sistem dizinine kopyalayın:
 
-```udev
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="c365", MODE="0666", TAG+="uaccess"
-SUBSYSTEM=="usb", ATTR{idVendor}=="2e3c", ATTR{idProduct}=="c365", MODE="0666", TAG+="uaccess"
-```
-
-Ardından kuralları yenileyip klavyeyi çıkarıp takın:
 ```bash
+sudo cp udev/99-kb916l-pro.rules /etc/udev/rules.d/
 sudo udevadm control --reload-rules
 sudo udevadm trigger
+
+```
+*(Kural dosyasını indirmeden tek komutla kurmak isterseniz:
+```bash
+curl -fsSL https://raw.githubusercontent.com/demirichu/kb916l-pro-driver/main/udev/99-kb916l-pro.rules | sudo tee /etc/udev/rules.d/99-kb916l-pro.rules > /dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger`)*
 ```
 
 ### 3. Linux Özellik Uyumluluğu

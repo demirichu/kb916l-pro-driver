@@ -1,5 +1,7 @@
 # KB916L Pro Driver — Cross-Platform WebHID + Tauri v2 Sürücü
 
+**Doğrudan Deneyin (Kurulumsuz WebHID):** [kb916l-pro-driver.pages.dev](https://kb916l-pro-driver.pages.dev) · **Masaüstü Sürümleri (Windows & Linux):** [GitHub Releases](https://github.com/demirichu/kb916l-pro-driver/releases)
+
 **Havit Gamenote KB916L Pro (75% ISO-TR, Hall Effect Manyetik Switch, 8000 Hz)** için tersine mühendislikle geliştirilmiş açık kaynaklı, tek repolu **WebHID + Tauri v2 (Svelte 5 + Tailwind v4 + Rust)** sürücü uygulaması.
 
 Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS gerçek zamanlı Rust canlı RGB motoru, sistem sesi görselleştirici, Ambilight, donanım FN senkronizasyonu ve kurulum gerektirmeyen Web arayüzünün yanı sıra hem **Windows** hem de **Linux** masaüstü desteği sunar.
@@ -102,7 +104,7 @@ sudo udevadm trigger
 ```
 *(Kural dosyasını indirmeden tek komutla kurmak isterseniz:*
 ```bash
-curl -fsSL https://raw.githubusercontent.com/demirichu/kb916l-pro-driver/main/udev/99-kb916l-pro.rules | sudo tee /etc/udev/rules.d/99-kb916l-pro.rules > /dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger`)
+curl -fsSL https://raw.githubusercontent.com/demirichu/kb916l-pro-driver/main/udev/99-kb916l-pro.rules | sudo tee /etc/udev/rules.d/99-kb916l-pro.rules > /dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger)
 ```
 
 ### 3. Linux Özellik Uyumluluğu

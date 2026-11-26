@@ -4,6 +4,8 @@
 
 Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS gerçek zamanlı Rust canlı RGB motoru, sistem sesi görselleştirici, Ambilight, donanım FN senkronizasyonu ve kurulum gerektirmeyen Web arayüzünün yanı sıra hem **Windows** hem de **Linux** masaüstü desteği sunar.
 
+![KB916L Pro Driver — Performans, Rapid Trigger ve 8000 Hz Kontrolü](docs/main.jpg)
+
 > [!WARNING]
 > **Aynı Anda Tek İstemci Kullanın (Race Condition Uyarısı):** Web arayüzünü (`WebHID`) ve masaüstü uygulamasını (`Tauri`) **aynı anda açık tutmayın**. İki istemci aynı anda klavyenin HID arayüzüne paket gönderdiğinde yarış durumu (race condition) oluşur; canlı RGB efektleri takılabilir, paketler çakışabilir veya donanım yanıtları tutarsızlaşabilir. Web sürümünü kullanacaksanız sistem tepsisindeki (tray) masaüstü uygulamasını tamamen kapatın.
 
@@ -28,6 +30,9 @@ Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS ger�
 * **WinLock:** Win, Shift+Tab, Alt+Tab ve Alt+F4 donanım kilitleri.
 
 ### RGB Aydınlatma & 7/24 Canlı Shader Motoru
+
+![KB916L Pro Driver — 40 FPS Canlı RGB Motoru ve Ses Görselleştirici](docs/rgb.jpg)
+
 * **Onboard Profiller:** Tuş matrisi (Zone 0) ve 5-LED sol ışık barı (Zone 1) için tüm donanım efektleri, yön, renk ve 5 kademeli parlaklık/hız kontrolü.
 * **Canlı RGB Motoru (40 FPS):**
   * **Web + Masaüstü (24 Efekt):** Kuzey Işıkları, Plazma, Metaballs, Su Tankı, Sarkaç & DNA, Sabun Köpüğü, Su Altı Kırılımı, Kara Delik, Akustik Kristal, Hiperuzay, Ateşböceği, Canlı Mercan, Alev Fırtınası (5 varyant), Yaşam Oyunu, Matrix Yağmuru, Sirkadiyen Nefes, Kayan Yazı (Türkçe destekli), Yılan Akışı, Göl Dalgası, Ayna Parıltı, Kalp Atışı, Fırtına & Şimşek, DVD Logosu ve sürükle-boya **Tuş Boyama (Custom Painter)**.
@@ -95,9 +100,9 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 
 ```
-*(Kural dosyasını indirmeden tek komutla kurmak isterseniz:
+*(Kural dosyasını indirmeden tek komutla kurmak isterseniz:*
 ```bash
-curl -fsSL https://raw.githubusercontent.com/demirichu/kb916l-pro-driver/main/udev/99-kb916l-pro.rules | sudo tee /etc/udev/rules.d/99-kb916l-pro.rules > /dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger`)*
+curl -fsSL https://raw.githubusercontent.com/demirichu/kb916l-pro-driver/main/udev/99-kb916l-pro.rules | sudo tee /etc/udev/rules.d/99-kb916l-pro.rules > /dev/null && sudo udevadm control --reload-rules && sudo udevadm trigger`)
 ```
 
 ### 3. Linux Özellik Uyumluluğu

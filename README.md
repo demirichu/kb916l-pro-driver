@@ -4,6 +4,15 @@
 
 Modern arayüzü ve sıfır RAM tüketen sistem tepsisi mimarisiyle; 40 FPS gerçek zamanlı Rust canlı RGB motoru, sistem sesi görselleştirici, Ambilight, donanım FN senkronizasyonu ve kurulum gerektirmeyen Web arayüzünün yanı sıra hem **Windows** hem de **Linux** masaüstü desteği sunar.
 
+> [!WARNING]
+> **Aynı Anda Tek İstemci Kullanın (Race Condition Uyarısı):** Web arayüzünü (`WebHID`) ve masaüstü uygulamasını (`Tauri`) **aynı anda açık tutmayın**. İki istemci aynı anda klavyenin HID arayüzüne paket gönderdiğinde yarış durumu (race condition) oluşur; canlı RGB efektleri takılabilir, paketler çakışabilir veya donanım yanıtları tutarsızlaşabilir. Web sürümünü kullanacaksanız sistem tepsisindeki (tray) masaüstü uygulamasını tamamen kapatın.
+
+> [!IMPORTANT]
+> **Platform Test Durumu & Bilinen Sınırlar**
+> - **Platform Testi:** Proje aktif olarak **Windows** üzerinde geliştirilmiş ve donanım üzerinde test edilmiştir. **Linux** desteği (X11/Wayland Ambilight, PipeWire ses yakalama, `udev` kuralları) mimari olarak uygulanmış ve derlenmiştir ancak henüz gerçek donanım üzerinde kapsamlı test edilmemiştir; geri bildirim ve PR'lar açıktır.
+> - **Geliştirme Aşaması:** Tersine mühendislikle geliştirilen erken sürüm (`v1.0.0`) olduğu için ufak hatalar (bug) barındırabilir. Hata bildirimlerini **Issues** sekmesinden paylaşabilirsiniz.
+> - **Windows SmartScreen Uyarısı:** Kurulum dosyası (`.exe`) bireysel açık kaynak sertifikasız derlendiği için ilk çalıştırmada *"Windows kişisel bilgisayarınızı korudu"* uyarısı çıkabilir; **Ek bilgi → Yine de çalıştır** adımıyla kurulumu tamamlayabilirsiniz.
+
 ---
 
 ## Öne Çıkan Özellikler
